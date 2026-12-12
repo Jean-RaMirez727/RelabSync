@@ -3,6 +3,7 @@ package ec.edu.upse.prestamos.adapters.in.web;
 import java.time.LocalDateTime;
 import java.util.List;
 
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.transaction.annotation.Transactional;
@@ -23,6 +24,7 @@ import ec.edu.upse.prestamos.domain.Periodo;
 import ec.edu.upse.prestamos.domain.Unidad;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 @RestController
 @RequestMapping("/api/unidades")
@@ -38,6 +40,9 @@ public class CatalogoController {
     public record UnidadRequest(@NotBlank String codigo, 
                                 @NotBlank String nombre, 
                                 String categoria) {}
+
+    // DTO para cambiar el estado: {"estado": "FUERA_DE_SERVICIO"}
+    public record CambioEstadoRequest(@NotNull EstadoUnidad estado) {}
 
     // ==========================================
     // ENDPOINTS PARA AMBOS PERFILES (Logueados)
@@ -55,8 +60,8 @@ public class CatalogoController {
 
     @GetMapping("/{id}/disponible")
     public boolean estaDisponible(@PathVariable Long id,
-                                  @RequestParam LocalDateTime inicio,
-                                  @RequestParam LocalDateTime fin) {
+                                  @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime inicio,
+                                  @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime fin) {
         return service.estaDisponible(id, new Periodo(inicio, fin));
     }
 
@@ -82,7 +87,7 @@ public class CatalogoController {
     @PatchMapping("/{id}/estado")
     @PreAuthorize("hasRole('LABORATORISTA')")
     @Transactional
-    public Unidad cambiarEstado(@PathVariable Long id, @RequestBody EstadoUnidad estado) {
-        return service.cambiarEstado(id, estado);
+    public Unidad cambiarEstado(@PathVariable Long id, @Valid @RequestBody CambioEstadoRequest req) {
+        return service.cambiarEstado(id, req.estado());
     }
 }
