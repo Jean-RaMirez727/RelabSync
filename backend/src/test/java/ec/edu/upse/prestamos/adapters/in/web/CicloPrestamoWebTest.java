@@ -2,7 +2,7 @@ package ec.edu.upse.prestamos.adapters.in.web;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
@@ -16,7 +16,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 
 import ec.edu.upse.prestamos.TestcontainersConfiguration;
 
@@ -27,9 +26,6 @@ class CicloPrestamoWebTest {
 
     @Autowired
     private MockMvc mvc;
-
-    @Autowired
-    private ObjectMapper json;
 
     @Test
     void healthEsPublico() throws Exception {
@@ -87,7 +83,7 @@ class CicloPrestamoWebTest {
            .andExpect(status().isCreated())
            .andReturn().getResponse().getContentAsString();
 
-        Long solicitudId = json.readTree(respuestaCreacion).get("id").asLong();
+        long solicitudId = SesionWeb.idDe(respuestaCreacion);
 
         mvc.perform(post("/api/solicitudes/" + solicitudId + "/aprobar")
                 .with(csrf()))
