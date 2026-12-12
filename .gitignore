@@ -1,0 +1,17 @@
+# Java / Maven
+backend/target/
+*.class
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+nbproject/
+
+# Node / React
+frontend/node_modules/
+frontend/dist/
+
+# Secretos: nunca se versionan
+.env
+*.env
