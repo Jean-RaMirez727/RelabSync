@@ -11,8 +11,8 @@
 	<groupId>ec.edu.upse</groupId>
 	<artifactId>prestamos</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name/>
-	<description/>
+	<name>prestamos</name>
+	<description>Préstamo y reserva de equipos tecnológicos (RelabSync)</description>
 	<url/>
 	<licenses>
 		<license/>

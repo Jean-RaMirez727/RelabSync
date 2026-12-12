@@ -3,6 +3,7 @@ package ec.edu.upse.prestamos.adapters.in.web;
 import java.time.LocalDateTime;
 import java.util.List;
 
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -57,8 +58,8 @@ public class SolicitudController {
     public List<Solicitud> listarPropias(@AuthenticationPrincipal UserDetails user,
                                          @RequestParam(required = false) EstadoSolicitud estado,
                                          @RequestParam(required = false) Long unidadId,
-                                         @RequestParam(required = false) LocalDateTime desde,
-                                         @RequestParam(required = false) LocalDateTime hasta) {
+                                         @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime desde,
+                                         @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime hasta) {
         // Para el solicitante, ignoramos el filtro "solicitante" por seguridad
         FiltroSolicitudes filtro = new FiltroSolicitudes(estado, unidadId, null, desde, hasta);
         return service.listarPropias(user.getUsername(), filtro);
@@ -86,8 +87,8 @@ public class SolicitudController {
     public List<Solicitud> listarTodas(@RequestParam(required = false) EstadoSolicitud estado,
                                        @RequestParam(required = false) Long unidadId,
                                        @RequestParam(required = false) String solicitante,
-                                       @RequestParam(required = false) LocalDateTime desde,
-                                       @RequestParam(required = false) LocalDateTime hasta) {
+                                       @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime desde,
+                                       @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime hasta) {
         return service.listarTodas(new FiltroSolicitudes(estado, unidadId, solicitante, desde, hasta));
     }
 

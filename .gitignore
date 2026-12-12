@@ -15,3 +15,7 @@ frontend/dist/
 # Secretos: nunca se versionan
 .env
 *.env
+
+# Sistema operativo
+.DS_Store
+Thumbs.db

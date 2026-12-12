@@ -1,0 +1,7 @@
+# Finales de línea consistentes entre Windows y macOS: el repositorio guarda LF.
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.png binary
+*.jpg binary
+*.jar binary
